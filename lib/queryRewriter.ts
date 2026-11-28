@@ -1,7 +1,7 @@
 import type * as RDF from '@rdfjs/types';
-import { toAst } from '@traqula/algebra-sparql-1-2';
 import { Algebra, algebraUtils } from '@traqula/algebra-transformations-1-2';
 import { triplePositions } from './datastructures/TermClusterSet.js';
+import { algebraToAst } from './generator/algebraToAst.js';
 import { rangeOfPosition } from './RangeSet.js';
 import { filterFalseTransformation } from './transformations/filterFalse.js';
 import {
@@ -256,7 +256,7 @@ export function createQueryRewriter(
       const operation = parseQuery(c, query);
       markVariableNamesUsed(c, operation);
       const rewritten = await rewriteParsedQuery(c, transformations, operation);
-      return c.generator.generate(toAst(spellNonRdfTripleTerms(c, rewritten)));
+      return c.generator.generate(algebraToAst(spellNonRdfTripleTerms(c, rewritten)));
     },
     async rewriteOperation(operation: Algebra.Operation): Promise<Algebra.Operation> {
       const c = createTransformationContext(resolvedOptions);

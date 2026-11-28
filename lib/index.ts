@@ -30,6 +30,7 @@
  * const sparql11Query = await rewriter.rewriteQuery('SELECT * WHERE { ?x rdf:reifies <<( ?s ?p ?o )>> }');
  */
 export * from './consts.js';
+export { algebraToAst } from './generator/algebraToAst.js';
 export { mappingFromConstructQueries } from './mapping.js';
 export type { MappingOptions } from './mapping.js';
 export { createDefaultTransformationPipeline, createQueryRewriter } from './queryRewriter.js';
