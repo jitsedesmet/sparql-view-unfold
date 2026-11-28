@@ -198,6 +198,7 @@ The tables below are the short version; the generated
 | `createDefaultTransformationPipeline(mapping, options?)` | The pipeline to use when you have no reason to build your own. |
 | `rewriter.rewriteQuery(query)` | Rewrites a SPARQL query string, asynchronously. |
 | `rewriter.rewriteOperation(operation)` | The same over SPARQL algebra, for callers already holding some. |
+| `algebraToAst(operation)` | Translates algebra, such as what `rewriteOperation` hands back, to the SPARQL AST `rewriteQuery` prints. |
 
 | Transformation | Description |
 |---|---|
